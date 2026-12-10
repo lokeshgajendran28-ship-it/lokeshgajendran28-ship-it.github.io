@@ -74,7 +74,7 @@ function renderChart(spec) {
     return figure;
   }
   const max = Math.max(1, ...spec.points.map(point => point[1]));
-  const list = element("ul", null, "chart-bars");
+  const list = element("ul", null, spec.points.every(([label]) => /^\d{4}(?:-\d{2})?$/.test(label)) ? "chart-bars chart-time" : "chart-bars");
   const valueReadout = element("p", "Select a bar to inspect its value.", "bar-readout");
   valueReadout.setAttribute("aria-live", "polite");
   for (const [label, value] of spec.points) {
@@ -84,7 +84,12 @@ function renderChart(spec) {
     const valueLabel = label + ": " + spec.format(value);
     button.title = valueLabel;
     button.setAttribute("aria-label", valueLabel);
-    button.addEventListener("click", () => { valueReadout.textContent = valueLabel; });
+    button.setAttribute("aria-pressed", "false");
+    button.addEventListener("click", () => {
+      list.querySelector('[aria-pressed="true"]')?.setAttribute("aria-pressed", "false");
+      button.setAttribute("aria-pressed", "true");
+      valueReadout.textContent = valueLabel;
+    });
     const track = element("span", null, "bar-track");
     const bar = element("span", null, "bar-fill");
     bar.style.setProperty("--bar", (value / max * 100) + "%");
@@ -115,8 +120,9 @@ function update() {
   const result = dashboards[active].model(loaded, values);
   report.querySelector(".lab-kpis").replaceChildren(...result.kpis.map(metric => {
     const card = element("div", null, "lab-kpi");
-    card.append(element("dt", metric.label), element("dd", metric.value));
-    if (metric.note) card.append(element("small", metric.note));
+    const value = element("dd", metric.value);
+    if (metric.note) value.append(element("small", metric.note));
+    card.append(element("dt", metric.label), value);
     return card;
   }));
   report.querySelector(".lab-charts").replaceChildren(...result.charts.map(renderChart));

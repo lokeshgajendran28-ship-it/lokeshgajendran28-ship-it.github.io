@@ -140,7 +140,23 @@ skillControls.addEventListener("click", event => {
   }
 });
 
-// Draw a restrained, decorative network. Pointer movement changes nearby links.
+const projectControls = document.querySelector(".project-controls");
+const projects = [...document.querySelectorAll(".project-list .project")];
+projectControls.hidden = false;
+projectControls.addEventListener("click", event => {
+  const button = event.target.closest("[data-project-filter]");
+  if (!button) return;
+  for (const choice of projectControls.querySelectorAll("button")) {
+    choice.setAttribute("aria-pressed", String(choice === button));
+  }
+  const filter = button.dataset.projectFilter;
+  for (const project of projects) {
+    const category = project.querySelector("[data-open-report]") ? "dashboard" : "research";
+    project.hidden = filter !== "all" && filter !== category;
+  }
+});
+
+// Draw a coordinate field that highlights points near the pointer.
 const canvas = document.querySelector("#hero-network");
 const context = canvas.getContext("2d");
 if (context) {
@@ -192,7 +208,7 @@ if (context) {
     ink = getComputedStyle(hero).getPropertyValue("--navy").trim() || "#223b59";
     // A repeatable offset grid gives a quieter texture than random motion.
     points = Array.from({ length: 42 }, (_, index) => ({
-      x: width * (.27 + ((index * 37) % 97) / 135),
+      x: width * (.06 + ((index * 37) % 97) / 104),
       y: height * (.05 + ((index * 53) % 89) / 100)
     }));
     scheduleNetwork();

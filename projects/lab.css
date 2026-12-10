@@ -1,4 +1,3 @@
-/* The report stays white in both site themes, with consistent navy data marks. */
 .lab-section { padding-block: clamp(2.75rem, 6vw, 5rem); background: var(--panel); border-block: 1px solid var(--line); }
 .lab-heading { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: .75rem 2rem; margin-bottom: 1.5rem; }
 .lab-heading p:last-child { max-width: 46ch; }
@@ -45,4 +44,37 @@
   .lab-heading, .lab-charts { grid-template-columns: 1fr; }
   .lab-choices { display: grid; grid-template-columns: 1fr 1fr; }
   .lab-choices button { text-align: left; }
+}
+
+.lab-shell, #report-dialog {
+  --report-ink: var(--ink);
+  --report-blue: var(--navy);
+  --report-muted: var(--muted);
+  --report-line: var(--line);
+  --report-wash: var(--panel);
+  --report-paper: var(--paper);
+}
+#lab-report, #report-dialog { background: var(--report-paper); color-scheme: inherit; }
+#lab-report { border: 1px solid var(--report-line); }
+#lab-report .button:hover { color: var(--report-paper); }
+.lab-filters label { flex: 0 1 auto; min-width: 0; max-width: 100%; }
+.lab-filters :is(input, select) { background: var(--report-paper); }
+.lab-kpi dd small { display: block; margin-top: .35rem; font-size: .82rem; font-weight: 400; line-height: 1.45; }
+.lab-chart { min-width: 0; border: 1px solid var(--report-line); padding: .85rem; background: var(--report-paper); }
+.lab-chart:has(.chart-time) { grid-column: 1 / -1; }
+.bar-button[aria-pressed="true"] { background: var(--report-wash); box-shadow: inset 2px 0 var(--report-blue); }
+.chart-time {
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(4.5rem, 1fr);
+  overflow-x: auto;
+  padding: .4rem;
+  background: repeating-linear-gradient(to top, var(--report-line) 0 1px, transparent 1px 2.45rem) 0 1.7rem / 100% 9.8rem no-repeat;
+}
+.chart-time .bar-button { grid-template: 1.55rem 9rem 1.5rem / minmax(0, 1fr); justify-items: center; text-align: center; }
+.chart-time .bar-value { grid-row: 1; font-size: .73rem; }
+.chart-time .bar-label { grid-row: 3; }
+.chart-time .bar-track { grid-row: 2; align-self: stretch; position: relative; width: min(48%, 2.75rem); height: auto; background: transparent; }
+.chart-time .bar-fill { position: absolute; bottom: 0; width: 100%; height: var(--bar); }
+@media (max-width: 650px) {
+  .bar-button { grid-template-columns: minmax(3.75rem, 1.25fr) minmax(1.5rem, 1fr) auto; }
 }
