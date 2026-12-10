@@ -1,0 +1,25 @@
+# Local tools and caches
+.tools/
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Secrets, source CVs and unrelated working files
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+credentials*
+secrets*
+*.pdf
+!assets/resume.pdf
+*.docx
+*.xlsx
+resume-placeholder.txt
+datasets/raw/

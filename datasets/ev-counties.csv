@@ -1,0 +1,81 @@
+county,type,vehicles
+Adams,BEV,118
+Adams,PHEV,31
+Asotin,BEV,94
+Asotin,PHEV,42
+Benton,BEV,3583
+Benton,PHEV,1086
+Chelan,BEV,1721
+Chelan,PHEV,382
+Clallam,BEV,1379
+Clallam,PHEV,556
+Clark,BEV,14834
+Clark,PHEV,4363
+Columbia,BEV,23
+Columbia,PHEV,5
+Cowlitz,BEV,1356
+Cowlitz,PHEV,390
+Douglas,BEV,596
+Douglas,PHEV,152
+Ferry,BEV,48
+Ferry,PHEV,19
+Franklin,BEV,1139
+Franklin,PHEV,281
+Garfield,BEV,5
+Garfield,PHEV,4
+Grant,BEV,1024
+Grant,PHEV,323
+Grays Harbor,BEV,890
+Grays Harbor,PHEV,347
+Island,BEV,2554
+Island,PHEV,808
+Jefferson,BEV,1268
+Jefferson,PHEV,434
+King,BEV,120511
+King,PHEV,25074
+Kitsap,BEV,8171
+Kitsap,PHEV,2376
+Kittitas,BEV,1028
+Kittitas,PHEV,231
+Klickitat,BEV,437
+Klickitat,PHEV,151
+Lewis,BEV,1020
+Lewis,PHEV,437
+Lincoln,BEV,62
+Lincoln,PHEV,40
+Mason,BEV,1261
+Mason,PHEV,385
+Okanogan,BEV,377
+Okanogan,PHEV,142
+Pacific,BEV,265
+Pacific,PHEV,132
+Pend Oreille,BEV,104
+Pend Oreille,PHEV,31
+Pierce,BEV,20105
+Pierce,PHEV,5450
+San Juan,BEV,1076
+San Juan,PHEV,313
+Skagit,BEV,2860
+Skagit,PHEV,803
+Skamania,BEV,254
+Skamania,PHEV,64
+Snohomish,BEV,32283
+Snohomish,PHEV,5977
+Spokane,BEV,6628
+Spokane,PHEV,2349
+Stevens,BEV,297
+Stevens,PHEV,134
+Thurston,BEV,8656
+Thurston,PHEV,2546
+Unknown,BEV,13
+Unknown,PHEV,4
+Wahkiakum,BEV,72
+Wahkiakum,PHEV,38
+Walla Walla,BEV,635
+Walla Walla,PHEV,273
+Whatcom,BEV,5884
+Whatcom,PHEV,1768
+Whitman,BEV,462
+Whitman,PHEV,185
+Yakima,BEV,1668
+Yakima,PHEV,583
