@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,33 +8,40 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lokesh Gajendran | Data Analyst &amp; Business Intelligence">
 <meta property="og:description" content="Analytics projects, SQL Server experience and CV. Based in Dublin, Ireland.">
-<link rel="icon" href="./assets/lg.svg" type="image/svg+xml">
+<meta name="theme-color" content="#081426">
 <link rel="stylesheet" href="./styles.css">
 <link rel="stylesheet" href="./projects/lab.css">
 <script src="./script.js" defer></script>
 <script type="module" src="./projects/lab.mjs"></script>
+<script type="module" src="./projects/home.mjs"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="#home" aria-label="Lokesh Gajendran home"><img src="./assets/lg.svg" width="38" height="38" alt=""><span>Lokesh Gajendran</span></a>
+    <a class="brand" href="#home">Lokesh Gajendran</a>
     <button id="menu" type="button" aria-controls="navigation" aria-expanded="false" hidden>Menu</button>
     <nav id="navigation" aria-label="Main navigation">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#analytics-lab">Analytics Lab</a><a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </nav>
-    <button id="theme" type="button" hidden>Dark mode</button>
+    <div class="header-actions"><button id="launch-command" type="button" aria-haspopup="dialog" hidden>Navigate <kbd>Ctrl K</kbd></button><button id="theme" type="button" hidden>Light mode</button></div>
   </div>
   <div id="reading-progress" aria-hidden="true"></div>
 </header>
+<dialog id="command" aria-labelledby="command-title">
+  <div class="command-heading"><h2 id="command-title">Quick navigation</h2><button id="close-command" type="button" aria-label="Close quick navigation">×</button></div>
+  <label for="command-search">Search pages, projects and reports</label>
+  <input id="command-search" type="search" autocomplete="off">
+  <ul id="command-results"></ul><p id="command-empty" hidden>No matching destinations.</p>
+</dialog>
 <main id="main">
-  <section id="home" class="wrap hero" aria-labelledby="headline">
+  <section id="home" class="hero" aria-labelledby="headline">
+    <div class="hero-grid" aria-hidden="true"></div>
     <canvas id="hero-network" class="hero-network" aria-hidden="true"></canvas>
+    <div class="wrap hero-layout">
     <div class="hero-copy">
       <p class="label">Data Analyst | Business Intelligence</p>
       <h1 id="headline">Data analysis for <em>business decisions.</em></h1>
@@ -48,12 +55,15 @@
       <div class="social"><a href="https://www.linkedin.com/in/lokesh-gajendran/">LinkedIn ↗</a><a href="https://github.com/lokeshgajendran28-ship-it">GitHub ↗</a></div>
     </div>
     <figure class="portrait">
-      <div class="photo-frame">
-        <img src="./assets/lg.svg" class="portrait-fallback" alt="" width="90" height="90">
-        <img class="profile-image" data-image="./assets/profile.jpg" alt="Portrait of Lokesh Gajendran" width="1200" height="1200" hidden>
-      </div>
-      <figcaption class="label">Lokesh Gajendran</figcaption>
+      <img class="profile-image" src="./assets/profile-new.webp" alt="Portrait of Lokesh Gajendran" fetchpriority="high">
     </figure>
+    <figure class="hero-data" hidden aria-labelledby="hero-data-title">
+      <figcaption><span class="label">Washington State DOL</span><strong id="hero-data-title">Registered electric vehicles</strong></figcaption>
+      <div class="hero-series" role="group" aria-label="Select a reporting year"></div>
+      <p class="hero-value" aria-live="polite"></p>
+      <a href="#analytics-lab" data-open-report="ev">Explore EV data ↗</a>
+    </figure>
+    </div>
   </section>
   <section id="about" class="wrap section editorial">
     <h2>About me</h2>
@@ -65,8 +75,8 @@
   <section id="experience" class="wrap section editorial">
     <h2>Experience</h2>
         <ol class="timeline career">
-            <li><p class="label"><time datetime="2024-06">Jun 2024</time> – <time datetime="2025-06">Jun 2025</time></p><h3>DLK Software Solution</h3><p>Data Analyst Intern</p></li>
-      <li><p class="label"><time datetime="2021-12">Dec 2021</time> – <time datetime="2024-04">Apr 2024</time> · Chennai, India</p><h3>Infosys Limited</h3><p>Senior Systems Associate · Digital Cloud Support Consultant</p>
+            <li><p class="label"><time datetime="2024-06">June 2024</time> – <time datetime="2025-06">June 2025</time></p><h3>DLK Software Solution</h3><p>Data Analyst Intern</p></li>
+      <li><p class="label"><time datetime="2021-12">December 2021</time> – <time datetime="2024-04">April 2024</time> · Chennai, India</p><h3>Infosys Limited</h3><p>Senior Systems Associate · Digital Cloud Support Consultant</p>
         <details><summary>Responsibilities and technologies</summary><ul><li>Supported production and cloud operations. Monitored SQL Server databases and assisted with troubleshooting, query optimisation and backup validation.</li><li>Managed incident, problem and change workflows in ServiceNow and investigated root causes.</li><li>Supported AWS storage and cloud migration work, and helped define technical requirements in Jira.</li></ul></details>
       </li>
     </ol>
@@ -96,51 +106,53 @@
     <dialog id="report-dialog" aria-label="Full-screen dashboard"></dialog>
   </section>
   <section id="projects" class="wrap section"><h2>Case studies</h2><div class="project-controls" role="group" aria-label="Filter the project timeline" hidden><button type="button" aria-pressed="true" data-project-filter="all">All projects</button><button type="button" aria-pressed="false" data-project-filter="dashboard">Interactive dashboards</button><button type="button" aria-pressed="false" data-project-filter="research">Machine learning</button></div><div class="project-list">
-    <details class="project">
+    <details class="project" id="project-ev">
       <summary><span class="project-heading"><span>Electric Vehicle Adoption Analysis</span><small>JavaScript · Washington State DOL</small></span><span class="expand" aria-hidden="true"></span></summary>
       <div class="case-study"><p class="statement">Where is the registered EV fleet concentrated, and how has its size changed?</p>
-      <a class="button case-link" href="#analytics-lab" data-open-report="ev">Explore dashboard ↗</a>
+      <a class="button case-link" href="#analytics-lab" data-open-report="ev" data-fullscreen>Open full-screen dashboard ↗</a>
       <dl><div><dt>Dataset and source</dt><dd>Washington DOL month-end population history and a separate vehicle-level registration snapshot.</dd></div><div><dt>Data cleaning</dt><dd>Verify BEV plus PHEV against published totals. Aggregate Washington addresses by county and powertrain.</dd></div><div><dt>Approach and visualisations</dt><dd>Compare the same month across consecutive years. Inspect annual population, powertrain mix and leading counties.</dd></div><div><dt>Key findings</dt><dd>The October 2026 DOL history lists 304,258 registered EVs, including 245,361 battery electric vehicles. King County leads the separate county extract with 145,585 registrations.</dd></div><div><dt>Limitations</dt><dd>The counts describe the existing fleet. The county source is a separate snapshot, and counts are not adjusted for population.</dd></div><div><dt>Business recommendations</dt><dd>Compare per-capita registrations and charging availability before making infrastructure decisions.</dd></div></dl></div>
     </details>
-    <details class="project">
+    <details class="project" id="project-anemia">
       <summary><span class="project-heading"><span>Explainable ML for Anemia Classification</span><small>Python · Scikit-learn · XGBoost · SHAP · Portfolio case study in development</small></span><span class="expand" aria-hidden="true"></span></summary>
       <div class="case-study"><p class="statement">Can a blood-count classifier flag anemia while showing which inputs drive its predictions?</p>
 
       <dl><div><dt>Dataset and source</dt><dd>NHANES records, as documented in the dissertation summary. The exact survey cycles and prepared extract are pending publication.</dd></div><div><dt>Data cleaning</dt><dd>Remove leakage-prone predictors, scale features and apply SMOTE to training data only.</dd></div><div><dt>Approach and visualisations</dt><dd>Compare five classifiers using stratified cross-validation and use SHAP feature contributions to interpret predictions. Dissertation figures are pending publication.</dd></div><div><dt>Key findings</dt><dd>Red blood cell count and mean corpuscular volume were reported as prominent SHAP features. Supporting figures are pending publication.</dd></div><div><dt>Limitations</dt><dd>The prepared dataset, validation artifacts and subgroup performance are pending publication. Reported findings describe the evaluated sample.</dd></div><div><dt>Business recommendations</dt><dd>Review performance by subgroup, externally validate the model and assess clinical workflow requirements before considering use.</dd></div></dl></div>
     </details>
-    <details class="project">
+    <details class="project" id="project-bbl">
       <summary><span class="project-heading"><span>BBL First-Innings Score Prediction</span><small>Python · Pandas · NumPy · Scikit-learn · Portfolio case study in development</small></span><span class="expand" aria-hidden="true"></span></summary>
       <div class="case-study"><p class="statement">How much can match information available during the first innings tell us about the eventual total?</p>
 
       <dl><div><dt>Dataset and source</dt><dd>Historical Big Bash League data. Exact seasons, source links and the prepared dataset are pending publication.</dd></div><div><dt>Data cleaning</dt><dd>The CV documents feature engineering for run rate, wickets in hand, powerplay momentum and venue averages. Cleaning and split details are pending documentation.</dd></div><div><dt>Approach and visualisations</dt><dd>Train and cross-validate score prediction models. Prediction-error plots and baseline comparisons are pending publication.</dd></div><div><dt>Key findings</dt><dd>Evaluation files and verified performance figures are pending publication.</dd></div><div><dt>Limitations</dt><dd>Venue averages and in-match inputs require time-aware construction to avoid using information unavailable at prediction time.</dd></div><div><dt>Business recommendations</dt><dd>Evaluate on later matches and compare against a current-run-rate baseline before relying on model estimates.</dd></div></dl></div>
     </details>
-    <details class="project">
+    <details class="project" id="project-retail">
       <summary><span class="project-heading"><span>Retail Sales Analysis</span><small>JavaScript · UCI Online Retail</small></span><span class="expand" aria-hidden="true"></span></summary>
       <div class="case-study"><p class="statement">Which merchandise groups and customer countries contribute to positive sales, and how does activity change over time?</p>
-      <a class="button case-link" href="#analytics-lab" data-open-report="retail">Explore dashboard ↗</a>
+      <a class="button case-link" href="#analytics-lab" data-open-report="retail" data-fullscreen>Open full-screen dashboard ↗</a>
       <dl><div><dt>Dataset and source</dt><dd>Daqing Chen, UCI Online Retail. Transactions for a UK online retailer in 2010–2011.</dd></div><div><dt>Data cleaning</dt><dd>Remove cancellations, non-positive amounts and service codes. Assign description-based categories and group merchandise lines by invoice, date, category and country.</dd></div><div><dt>Approach and visualisations</dt><dd>Track GBP revenue, distinct orders and average order value alongside monthly, category and country comparisons.</dd></div><div><dt>Key findings</dt><dd>The cleaned extract contains 19,773 distinct orders. The United Kingdom leads with £8.75 million in positive merchandise sales.</dd></div><div><dt>Limitations</dt><dd>Revenue excludes returns and adjustments. Categories are approximate, and partial months are visible.</dd></div><div><dt>Business recommendations</dt><dd>Review complete months and reconcile refunds before using the analysis for budget or assortment decisions.</dd></div></dl></div>
     </details>
-    <details class="project">
+    <details class="project" id="project-insurance">
       <summary><span class="project-heading"><span>Insurance Claims Analysis</span><small>JavaScript · freMTPL2</small></span><span class="expand" aria-hidden="true"></span></summary>
       <div class="case-study"><p class="statement">How concentrated is claim severity across amount bands and policy segments?</p>
-      <a class="button case-link" href="#analytics-lab" data-open-report="insurance">Explore dashboard ↗</a>
+      <a class="button case-link" href="#analytics-lab" data-open-report="insurance" data-fullscreen>Open full-screen dashboard ↗</a>
       <dl><div><dt>Dataset and source</dt><dd>French motor third-party liability severity and frequency files from CASdatasets, distributed via the documented mirror.</dd></div><div><dt>Data cleaning</dt><dd>Retain positive severity rows. Match each row to policy region and vehicle group. Keep unmatched rows under Unknown.</dd></div><div><dt>Approach and visualisations</dt><dd>Compare counts and mean severity, with claim amount bands and breakdowns by vehicle group and region.</dd></div><div><dt>Key findings</dt><dd>In the full extract, 8,248 of 26,639 claim records (31.0%) fall below 1,000 source currency units.</dd></div><div><dt>Limitations</dt><dd>The extract has no claim dates or claim-type labels. Segment counts can reflect different portfolio sizes.</dd></div><div><dt>Business recommendations</dt><dd>Investigate costly bands and add policy exposure before comparing relative risk across segments.</dd></div></dl></div>
     </details>
-    <details class="project">
+    <details class="project" id="project-service">
       <summary><span class="project-heading"><span>IT Service Desk Analytics</span><small>JavaScript · UCI incident event log</small></span><span class="expand" aria-hidden="true"></span></summary>
       <div class="case-study"><p class="statement">How many tickets were opened and resolved, and what do recorded resolution times and SLA flags reveal?</p>
-      <a class="button case-link" href="#analytics-lab" data-open-report="service">Explore dashboard ↗</a>
+      <a class="button case-link" href="#analytics-lab" data-open-report="service" data-fullscreen>Open full-screen dashboard ↗</a>
       <dl><div><dt>Dataset and source</dt><dd>UCI Incident Management Process Enriched Event Log, an anonymized public ServiceNow dataset.</dd></div><div><dt>Data cleaning</dt><dd>Collapse updates to one incident, take the earliest opening and latest resolution, and use the latest priority and SLA flag.</dd></div><div><dt>Approach and visualisations</dt><dd>View incident volume by month, priority distribution, the mean elapsed resolution time and the recorded SLA flag rate.</dd></div><div><dt>Key findings</dt><dd>Of 24,918 incidents, 23,362 have a resolution timestamp. The latest SLA flag is true for 15,803 incidents (63.4%).</dd></div><div><dt>Limitations</dt><dd>The log does not disclose the SLA clock or targets. Incident age and missing timestamps can affect comparisons.</dd></div><div><dt>Business recommendations</dt><dd>Review SLA exceptions by priority and inspect case history before changing staffing or targets.</dd></div></dl></div>
     </details>
   </div></section>
   <section id="skills" class="wrap section editorial">
-    <h2>Technical skills</h2>
-        <div><div class="skill-controls" role="group" aria-label="Filter technical skills" hidden>
-      <button type="button" data-skill-filter="all" aria-pressed="true">All skills</button>
-      <button type="button" data-skill-filter="database" aria-pressed="false">Databases</button>
-      <button type="button" data-skill-filter="analysis" aria-pressed="false">Analysis</button>
-      <button type="button" data-skill-filter="reporting" aria-pressed="false">Reporting</button>
-      <button type="button" data-skill-filter="cloud" aria-pressed="false">Cloud and IT</button>
+    <h2>Skills network</h2>
+    <div class="skill-evidence"><div class="skill-network" hidden>
+      <div class="skill-graph" role="group" aria-label="Select a skill to see related work">
+        <svg class="skill-edges" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+      </div>
+      <div class="skill-detail">
+        <h3 id="skill-name"></h3><p id="skill-experience" aria-live="polite"></p>
+        <a id="skill-project" href="#projects"></a>
+      </div>
     </div><dl class="skills">
       <div data-skill-group="database"><dt>Databases &amp; querying</dt><dd>SQL, SQL Server</dd></div>
       <div data-skill-group="analysis"><dt>Analysis &amp; machine learning</dt><dd>Python, Pandas, NumPy, Scikit-learn</dd></div>

@@ -1,6 +1,5 @@
 const root = document.documentElement;
 const theme = document.querySelector("#theme");
-const systemTheme = matchMedia("(prefers-color-scheme: dark)");
 let preferredTheme;
 try {
   preferredTheme = localStorage.getItem("portfolio-theme");
@@ -10,7 +9,7 @@ try {
 
 function renderTheme() {
   const validPreference = preferredTheme === "light" || preferredTheme === "dark";
-  root.dataset.theme = validPreference ? preferredTheme : (systemTheme.matches ? "dark" : "light");
+  root.dataset.theme = validPreference ? preferredTheme : "dark";
   theme.textContent = root.dataset.theme === "dark" ? "Light mode" : "Dark mode";
 }
 
@@ -25,11 +24,10 @@ theme.addEventListener("click", () => {
     // The preference remains active for the current visit.
   }
 });
-systemTheme.addEventListener("change", renderTheme);
 
 const menu = document.querySelector("#menu");
 const nav = document.querySelector("#navigation");
-const mobile = matchMedia("(max-width: 650px)");
+const mobile = matchMedia("(max-width: 900px)");
 const navLinks = [...nav.querySelectorAll("a")];
 const sections = navLinks.map((link) => document.querySelector(link.hash));
 
@@ -68,7 +66,15 @@ function updateScroll() {
   // Match the reading position with the section under the sticky header.
   const readingLine = header.getBoundingClientRect().bottom + 65;
   const visibleIndex = sections.findLastIndex((section) => section.getBoundingClientRect().top <= readingLine);
-  const active = progress >= .99 ? sections.length - 1 : Math.max(0, visibleIndex);
+  const active = progress >= .99 ? sections.length - 1 : visibleIndex;
+  const career = document.querySelector(".career");
+  const entries = [...career.children];
+  const timeline = career.getBoundingClientRect();
+  const focusLine = Math.max(readingLine, innerHeight * .42);
+  const position = Math.min(1, Math.max(0, (focusLine - timeline.top) / timeline.height));
+  career.style.setProperty("--career-progress", position);
+  const currentEntry = entries.findLast(entry => entry.getBoundingClientRect().top <= focusLine);
+  for (const entry of entries) entry.classList.toggle("career-current", entry === currentEntry);
   navLinks.forEach((link, index) => {
     if (index === active) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
@@ -85,13 +91,12 @@ addEventListener("scroll", scheduleScrollUpdate, { passive: true });
 addEventListener("resize", scheduleScrollUpdate);
 new ResizeObserver(scheduleScrollUpdate).observe(document.querySelector("main"));
 
-// Load the supplied portrait while keeping the monogram as a fallback.
 const portrait = document.querySelector(".profile-image");
-portrait.addEventListener("load", () => {
-  portrait.hidden = false;
-  document.querySelector(".portrait-fallback").hidden = true;
-}, { once: true });
-portrait.src = portrait.dataset.image;
+function removeUnavailablePortrait() {
+  portrait.closest(".portrait").hidden = true;
+}
+portrait.addEventListener("error", removeUnavailablePortrait, { once: true });
+if (portrait.complete && !portrait.naturalWidth) removeUnavailablePortrait();
 
 const cvLink = document.querySelector(".cv-link");
 // GitHub Pages serves a 404 for a missing asset. File previews may block fetch.
@@ -125,21 +130,6 @@ copy.addEventListener("click", async () => {
   }
 });
 
-// Filter the existing skills list. All categories remain readable without JavaScript.
-const skillControls = document.querySelector(".skill-controls");
-const skillGroups = [...document.querySelectorAll("[data-skill-group]")];
-skillControls.hidden = false;
-skillControls.addEventListener("click", event => {
-  const button = event.target.closest("[data-skill-filter]");
-  if (!button) return;
-  for (const choice of skillControls.querySelectorAll("button")) {
-    choice.setAttribute("aria-pressed", String(choice === button));
-  }
-  for (const group of skillGroups) {
-    group.hidden = button.dataset.skillFilter !== "all" && group.dataset.skillGroup !== button.dataset.skillFilter;
-  }
-});
-
 const projectControls = document.querySelector(".project-controls");
 const projects = [...document.querySelectorAll(".project-list .project")];
 projectControls.hidden = false;
@@ -156,77 +146,88 @@ projectControls.addEventListener("click", event => {
   }
 });
 
-// Draw a coordinate field that highlights points near the pointer.
-const canvas = document.querySelector("#hero-network");
-const context = canvas.getContext("2d");
-if (context) {
-  const hero = canvas.parentElement;
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  let points = [];
-  let pointer = null;
-  let width, height, ink;
-  let pending = false;
-
-  function drawNetwork() {
-    pending = false;
-    context.clearRect(0, 0, width, height);
-    context.strokeStyle = ink;
-    context.fillStyle = ink;
-    for (const [index, point] of points.entries()) {
-      const nearby = pointer ? Math.hypot(point.x - pointer.x, point.y - pointer.y) < 120 : false;
-      for (const neighbor of points.slice(index + 1)) {
-        const distance = Math.hypot(point.x - neighbor.x, point.y - neighbor.y);
-        if (distance > 135) continue;
-        context.globalAlpha = (1 - distance / 135) * (nearby ? .35 : .14);
-        context.beginPath();
-        context.moveTo(point.x, point.y);
-        context.lineTo(neighbor.x, neighbor.y);
-        context.stroke();
-      }
-      context.globalAlpha = nearby ? .53 : .22;
-      context.beginPath();
-      context.arc(point.x, point.y, nearby ? 2.8 : 1.6, 0, Math.PI * 2);
-      context.fill();
-    }
-    context.globalAlpha = 1;
-  }
-
-  function scheduleNetwork() {
-    if (pending) return;
-    pending = true;
-    requestAnimationFrame(drawNetwork);
-  }
-
-  function sizeNetwork() {
-    const bounds = canvas.getBoundingClientRect();
-    width = bounds.width;
-    height = bounds.height;
-    const density = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(width * density);
-    canvas.height = Math.round(height * density);
-    context.setTransform(density, 0, 0, density, 0, 0);
-    ink = getComputedStyle(hero).getPropertyValue("--navy").trim() || "#223b59";
-    // A repeatable offset grid gives a quieter texture than random motion.
-    points = Array.from({ length: 42 }, (_, index) => ({
-      x: width * (.06 + ((index * 37) % 97) / 104),
-      y: height * (.05 + ((index * 53) % 89) / 100)
-    }));
-    scheduleNetwork();
-  }
-
-  hero.addEventListener("pointermove", event => {
-    if (reducedMotion.matches || event.pointerType === "touch") return;
-    const bounds = canvas.getBoundingClientRect();
-    pointer = { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
-    scheduleNetwork();
-  });
-  function clearPointer() {
-    pointer = null;
-    scheduleNetwork();
-  }
-  reducedMotion.addEventListener("change", clearPointer);
-  hero.addEventListener("pointerleave", clearPointer);
-  new ResizeObserver(sizeNetwork).observe(hero);
-  new MutationObserver(sizeNetwork).observe(document.documentElement, { attributeFilter: ["data-theme"] });
-  sizeNetwork();
+function revealProject() {
+  if (!location.hash.startsWith("#project-")) return;
+  const project = document.getElementById(location.hash.slice(1));
+  if (!project?.matches(".project")) return;
+  if (project.hidden) projectControls.querySelector('[data-project-filter="all"]').click();
+  project.open = true;
+  project.querySelector("summary").focus({ preventScroll: true });
+  project.scrollIntoView();
 }
+addEventListener("hashchange", revealProject);
+revealProject();
+
+const command = document.querySelector("#command");
+const launcher = document.querySelector("#launch-command");
+const query = command.querySelector("#command-search");
+const resultList = command.querySelector("#command-results");
+const allCommands = [
+  ["Home", "#home"], ["About me", "#about"],
+  ...navLinks.map(link => [link.textContent, link.hash]),
+  ...projects.map(project => [project.querySelector(".project-heading > span").textContent, "#" + project.id]),
+  ...[...document.querySelectorAll(".lab-choices button")].map(button => [button.textContent + " dashboard", "#analytics-lab", button.dataset.dashboard]),
+  ["Download CV", cvLink.getAttribute("href")]
+];
+
+function updateCommands() {
+  const tokens = query.value.toLowerCase().trim().split(/\s+/);
+  const links = allCommands.filter(([label]) => tokens.every(token => label.toLowerCase().includes(token)));
+  resultList.replaceChildren(...links.map(([label, url, dashboard]) => {
+    const row = document.createElement("li");
+    const link = document.createElement("a");
+    link.textContent = label;
+    link.href = url;
+    if (url === cvLink.getAttribute("href")) link.download = cvLink.download;
+    link.addEventListener("click", event => {
+      command.close();
+      if (dashboard) document.querySelector('[data-dashboard="' + dashboard + '"]').click();
+      if (!url.startsWith("#")) return;
+      event.preventDefault();
+      if (location.hash !== url) location.hash = url;
+      if (url.startsWith("#project-")) {
+        revealProject();
+      } else {
+        const destination = document.getElementById(url.slice(1));
+        destination.tabIndex = -1;
+        destination.focus({ preventScroll: true });
+        destination.scrollIntoView();
+      }
+    });
+    row.append(link);
+    return row;
+  }));
+  command.querySelector("#command-empty").hidden = links.length !== 0;
+}
+
+function openCommand() {
+  if (command.open) return;
+  query.value = "";
+  updateCommands();
+  command.showModal();
+  query.focus();
+}
+launcher.hidden = false;
+launcher.addEventListener("click", openCommand);
+command.querySelector("#close-command").addEventListener("click", () => command.close());
+query.addEventListener("input", updateCommands);
+document.addEventListener("keydown", event => {
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+    event.preventDefault();
+    if (command.open) command.close();
+    else if (!document.querySelector("dialog[open]")) openCommand();
+  }
+});
+command.addEventListener("keydown", event => {
+  const links = [...resultList.querySelectorAll("a")];
+  const index = links.indexOf(document.activeElement);
+  if (event.key === "Enter" && event.target === query && links.length) {
+    event.preventDefault();
+    links[0].click();
+  }
+  if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+    event.preventDefault();
+    const next = event.key === "ArrowDown" ? index + 1 : index - 1;
+    (links[next] ?? query).focus();
+  }
+});

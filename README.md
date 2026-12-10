@@ -8,9 +8,9 @@ Visit http://localhost:8000. Press Ctrl+C to stop the server. HTTP is required f
 
 ## Update the site
 
-- Edit **index.html** to update the profile, contact details, experience, education, skills or expandable case studies. Skill filter buttons match the data-skill-group attributes in the skills list.
-- Replace **assets/profile.jpg** with the portrait, **assets/resume.pdf** with the public CV, and **assets/lg.svg** to change the monogram and favicon.
-- Edit **styles.css** for the portfolio and **projects/lab.css** for the report. **script.js** handles site navigation, theme and contact. **projects/lab.mjs** takes care of dashboard loading, filters, charts and the full-screen dialog.
+- Edit **index.html** to update the profile, contact details, experience, education, skills or expandable case studies.
+- Place the approved portrait at **assets/profile-new.webp** and the public CV at **assets/resume.pdf**.
+- Edit **styles.css** for the portfolio and **projects/lab.css** for the report. **script.js** handles navigation, the command palette, the career timeline, theme and contact. **projects/home.mjs** renders the hero visualisations and skills network. **projects/lab.mjs** takes care of dashboard loading, filters, charts and the full-screen dialog.
 - Edit **projects/config.mjs** to change source URLs, filter definitions or methodology. The functions in **projects/models.mjs** calculate metrics and chart series from data passed to them. Change both the models and the documentation if the metric definitions change.
 - **datasets/** contains small, static JSON extracts for the web reports and matching CSVs for download. See **datasets/README.md** for source, field definitions and transformation notes.
 

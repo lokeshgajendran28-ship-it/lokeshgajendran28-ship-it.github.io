@@ -171,23 +171,32 @@ async function show(key) {
 filterForm.addEventListener("submit", event => event.preventDefault());
 filterForm.addEventListener("change", () => { if (loaded) update(); });
 choices.forEach(button => button.addEventListener("click", () => show(button.dataset.dashboard)));
-document.querySelectorAll("[data-open-report]").forEach(link => link.addEventListener("click", () => show(link.dataset.openReport)));
-
-// Move the same report into a native modal so filters and chart state persist.
-expand.addEventListener("click", () => {
-  if (dialog.open) {
-    dialog.close();
-    return;
-  }
+let returnFocus;
+function openFullscreen(trigger) {
+  returnFocus = trigger;
   dialog.append(report);
   expand.textContent = "Close full-screen view ×";
   dialog.showModal();
   expand.focus();
+}
+
+document.querySelectorAll("[data-open-report]").forEach(link => link.addEventListener("click", event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  show(link.dataset.openReport);
+  if (link.hasAttribute("data-fullscreen")) {
+    event.preventDefault();
+    openFullscreen(link);
+  }
+}));
+
+expand.addEventListener("click", () => {
+  if (dialog.open) dialog.close();
+  else openFullscreen(expand);
 });
 dialog.addEventListener("close", () => {
   home.append(report);
   expand.textContent = "Full-screen view ↗";
-  expand.focus();
+  returnFocus?.focus();
 });
 
 show("ev");
