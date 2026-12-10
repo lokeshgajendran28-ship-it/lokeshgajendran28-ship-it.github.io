@@ -1,5 +1,3 @@
-import { evModel } from "./models.mjs";
-
 const hero = document.querySelector(".hero");
 const canvas = hero.querySelector("canvas");
 const context = canvas.getContext("2d");
@@ -92,7 +90,7 @@ const skills = [
   ["SQL", 24, 21, "At Infosys, I monitored SQL Server databases and assisted with troubleshooting and query optimisation.", "service", "Explore incident metrics"],
   ["Python", 75, 18, "I used Python for feature engineering and model evaluation in the Big Bash League score prediction project.", "bbl", "Read the score prediction case study"],
   ["Power BI", 79, 45, "Power BI is part of my reporting toolkit. The retail analysis illustrates KPI design through revenue, order volume and average order value.", "retail", "Explore the retail analysis"],
-  ["Tableau", 80, 72, "Tableau is part of my visualisation toolkit. The EV analysis shows how trends and county comparisons answer different questions.", "ev", "Explore the EV analysis"],
+  ["Tableau", 80, 72, "I built a Tableau dashboard to track EV adoption by model year, region, manufacturer and vehicle type.", "ev", "Explore the EV analysis"],
   ["Excel", 48, 86, "Excel is part of my reporting toolkit. The retail case study shows the checks behind summaries by time, category and market.", "retail", "Read the retail case study"],
   ["Cloud", 18, 68, "At Infosys, I supported cloud operations, including AWS storage and migration work.", "service", "Explore IT service analytics"],
   ["Machine Learning", 22, 43, "I compared classification methods and used SHAP to examine feature contributions in my anemia classification project.", "anemia", "Read the classification case study"]
@@ -126,46 +124,9 @@ function selectSkill(index) {
   network.querySelector("#skill-name").textContent = name;
   network.querySelector("#skill-experience").textContent = description;
   const link = network.querySelector("#skill-project");
-  link.href = "#project-" + project;
+  link.href = "./projects/case-studies.html#project-" + project;
   link.textContent = label;
 }
 nodes.forEach(({ button }, index) => button.addEventListener("click", () => selectSkill(index)));
 selectSkill(0);
 network.hidden = false;
-
-async function showHeroData() {
-  const figure = hero.querySelector(".hero-data");
-  try {
-    const response = await fetch(new URL("../datasets/ev-history.json", import.meta.url));
-    if (!response.ok) return;
-    const { rows } = await response.json();
-    const [series] = evModel([rows, []], {}).charts;
-    const points = series.points.slice(-6);
-    if (!points.length) return;
-    const max = Math.max(...points.map(([, value]) => value));
-    const controls = figure.querySelector(".hero-series");
-    const bars = points.map(([year, value], index) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.textContent = year;
-      button.setAttribute("aria-label", year + ": " + series.format(value) + " vehicles");
-      button.style.setProperty("--height", (100 * value / max) + "%");
-      button.style.setProperty("--delay", (index * 55) + "ms");
-      button.addEventListener("click", () => selectYear(index));
-      return button;
-    });
-    function selectYear(index) {
-      bars.forEach((bar, i) => bar.setAttribute("aria-pressed", String(i === index)));
-      const [year, value] = points[index];
-      const month = rows.findLast(([date]) => date.startsWith(year))[0];
-      figure.querySelector(".hero-value").textContent = series.format(value) + " vehicles · " + month;
-    }
-    controls.append(...bars);
-    selectYear(bars.length - 1);
-    figure.hidden = false;
-  } catch {
-    // The full dashboard provides dataset diagnostics.
-  }
-}
-
-showHeroData();

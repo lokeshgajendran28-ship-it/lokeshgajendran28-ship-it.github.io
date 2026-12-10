@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Academic projects and public-data analyses by Lokesh Gajendran.">
+  <meta name="theme-color" content="#0a1422">
+  <title>Case Studies | Lokesh Gajendran</title>
+  <link rel="stylesheet" href="../styles.css">
+
+  <script src="../script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html#home">Lokesh Gajendran</a>
+    <button id="menu" class="quiet-button" type="button" aria-controls="navigation" aria-expanded="false" hidden>Menu</button>
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="../index.html#projects" aria-current="location">Work</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#analytics-lab">Dashboards</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <div class="header-actions"><button id="theme" class="quiet-button" type="button" hidden>Light mode</button></div>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div class="detail-intro"><a href="../index.html#projects">← Selected work</a><h1>Case studies</h1><p>Objectives, methods and findings from academic projects and public-data analyses.</p></div>
+  <div class="case-layout">
+    <nav class="case-nav" aria-label="Case studies"><ul><li><a href="#project-ev">Electric Vehicle Adoption Analysis</a></li><li><a href="#project-anemia">Explainable ML for Anemia Classification</a></li><li><a href="#project-bbl">BBL First-Innings Score Prediction</a></li><li><a href="#project-retail">Retail Sales Analysis</a></li><li><a href="#project-insurance">Insurance Claims Analysis</a></li><li><a href="#project-service">IT Service Desk Analytics</a></li></ul></nav>
+    <div class="case-articles">
+      <article class="case-study" id="project-ev">
+        <header><p class="label">Public data analysis</p><h2>Electric Vehicle Adoption Analysis</h2><p class="muted">JavaScript · Washington State DOL</p></header>
+        <p class="statement">Where is the registered EV fleet concentrated, and how has its size changed?</p>
+        <div class="actions"><a class="button primary" href="../index.html?report=ev#analytics-lab">Open interactive dashboard <span aria-hidden="true">↗</span></a></div>
+        <dl>
+          <div><dt>Dataset and source</dt><dd>Washington DOL month-end population history and a separate vehicle-level registration snapshot.</dd></div>
+          <div><dt>Data cleaning</dt><dd>Verify BEV plus PHEV against published totals. Aggregate Washington addresses by county and powertrain.</dd></div>
+          <div><dt>Approach and visualisations</dt><dd>Compare the same month across consecutive years. Inspect annual population, powertrain mix and leading counties.</dd></div>
+          <div><dt>Key findings</dt><dd>The October 2026 DOL history lists 304,258 registered EVs, including 245,361 battery electric vehicles. King County leads the separate county extract with 145,585 registrations.</dd></div>
+          <div><dt>Limitations</dt><dd>The counts describe the existing fleet. The county source is a separate snapshot, and counts are not adjusted for population.</dd></div>
+          <div><dt>Business recommendations</dt><dd>Compare per-capita registrations and charging availability before making infrastructure decisions.</dd></div>
+        </dl>
+        <p class="sources"><a href="https://data.wa.gov/Transportation/Electric-Vehicle-Population-Size-History/d886-d5q2">Washington State DOL population history ↗</a><a href="https://data.wa.gov/Transportation/Electric-Vehicle-Population-Data/f6w7-q2d2">Washington State DOL vehicle snapshot ↗</a></p>
+        <p class="related"><strong>Earlier Tableau project.</strong> I built a separate dashboard that tracked EV adoption by model year, region, manufacturer and vehicle type, with dynamic filters and standardised KPI definitions. The public-data dashboard linked above uses Washington State extracts.</p>
+      </article>
+      <article class="case-study" id="project-anemia">
+        <header><p class="label">MSc dissertation</p><h2>Explainable ML for Anemia Classification</h2><p class="muted">Python · Scikit-learn · XGBoost · SHAP · Supporting materials pending publication</p></header>
+        <p class="statement">Can a blood-count classifier flag anemia while showing which inputs drive its predictions?</p>
+
+        <dl>
+          <div><dt>Dataset and source</dt><dd>NHANES records, as documented in the dissertation summary. The exact survey cycles and prepared extract are pending publication.</dd></div>
+          <div><dt>Data cleaning</dt><dd>Remove leakage-prone predictors, scale features and apply SMOTE to training data only.</dd></div>
+          <div><dt>Approach and visualisations</dt><dd>Compare five classifiers using stratified cross-validation and use SHAP feature contributions to interpret predictions. Dissertation figures are pending publication.</dd></div>
+          <div><dt>Key findings</dt><dd>Red blood cell count and mean corpuscular volume were reported as prominent SHAP features. Supporting figures are pending publication.</dd></div>
+          <div><dt>Limitations</dt><dd>The prepared dataset, validation artifacts and subgroup performance are pending publication. Reported findings describe the evaluated sample.</dd></div>
+          <div><dt>Business recommendations</dt><dd>Review performance by subgroup, externally validate the model and assess clinical workflow requirements before considering use.</dd></div>
+        </dl>
+
+
+      </article>
+      <article class="case-study" id="project-bbl">
+        <header><p class="label">Predictive modelling</p><h2>BBL First-Innings Score Prediction</h2><p class="muted">Python · Pandas · NumPy · Scikit-learn · Supporting materials pending publication</p></header>
+        <p class="statement">How much can match information available during the first innings tell us about the eventual total?</p>
+
+        <dl>
+          <div><dt>Dataset and source</dt><dd>Historical Big Bash League data. Exact seasons, source links and the prepared dataset are pending publication.</dd></div>
+          <div><dt>Data cleaning</dt><dd>The CV documents feature engineering for run rate, wickets in hand, powerplay momentum and venue averages. Cleaning and split details are pending documentation.</dd></div>
+          <div><dt>Approach and visualisations</dt><dd>Train and cross-validate score prediction models. Prediction-error plots and baseline comparisons are pending publication.</dd></div>
+          <div><dt>Key findings</dt><dd>Evaluation files and verified performance figures are pending publication.</dd></div>
+          <div><dt>Limitations</dt><dd>Venue averages and in-match inputs require time-aware construction to avoid using information unavailable at prediction time.</dd></div>
+          <div><dt>Business recommendations</dt><dd>Evaluate on later matches and compare against a current-run-rate baseline before relying on model estimates.</dd></div>
+        </dl>
+
+
+      </article>
+      <article class="case-study" id="project-retail">
+        <header><p class="label">Public data analysis</p><h2>Retail Sales Analysis</h2><p class="muted">JavaScript · UCI Online Retail</p></header>
+        <p class="statement">Which merchandise groups and customer countries contribute to positive sales, and how does activity change over time?</p>
+        <div class="actions"><a class="button primary" href="../index.html?report=retail#analytics-lab">Open interactive dashboard <span aria-hidden="true">↗</span></a></div>
+        <dl>
+          <div><dt>Dataset and source</dt><dd>Daqing Chen, UCI Online Retail. Transactions for a UK online retailer in 2010–2011.</dd></div>
+          <div><dt>Data cleaning</dt><dd>Remove cancellations, non-positive amounts and service codes. Assign description-based categories and group merchandise lines by invoice, date, category and country.</dd></div>
+          <div><dt>Approach and visualisations</dt><dd>Track GBP revenue, distinct orders and average order value alongside monthly, category and country comparisons.</dd></div>
+          <div><dt>Key findings</dt><dd>The cleaned extract contains 19,773 distinct orders. The United Kingdom leads with £8.75 million in positive merchandise sales.</dd></div>
+          <div><dt>Limitations</dt><dd>Revenue excludes returns and adjustments. Categories are approximate, and partial months are visible.</dd></div>
+          <div><dt>Business recommendations</dt><dd>Review complete months and reconcile refunds before using the analysis for budget or assortment decisions.</dd></div>
+        </dl>
+        <p class="sources"><a href="https://doi.org/10.24432/C5BW33">UCI Online Retail ↗</a></p>
+
+      </article>
+      <article class="case-study" id="project-insurance">
+        <header><p class="label">Public data analysis</p><h2>Insurance Claims Analysis</h2><p class="muted">JavaScript · freMTPL2</p></header>
+        <p class="statement">How concentrated is claim severity across amount bands and policy segments?</p>
+        <div class="actions"><a class="button primary" href="../index.html?report=insurance#analytics-lab">Open interactive dashboard <span aria-hidden="true">↗</span></a></div>
+        <dl>
+          <div><dt>Dataset and source</dt><dd>French motor third-party liability severity and frequency files from CASdatasets, distributed via the documented mirror.</dd></div>
+          <div><dt>Data cleaning</dt><dd>Retain positive severity rows. Match each row to policy region and vehicle group. Keep unmatched rows under Unknown.</dd></div>
+          <div><dt>Approach and visualisations</dt><dd>Compare counts and mean severity, with claim amount bands and breakdowns by vehicle group and region.</dd></div>
+          <div><dt>Key findings</dt><dd>In the full extract, 8,248 of 26,639 claim records (31.0%) fall below 1,000 source currency units.</dd></div>
+          <div><dt>Limitations</dt><dd>The extract has no claim dates or claim-type labels. Segment counts can reflect different portfolio sizes.</dd></div>
+          <div><dt>Business recommendations</dt><dd>Investigate costly bands and add policy exposure before comparing relative risk across segments.</dd></div>
+        </dl>
+        <p class="sources"><a href="https://dutangc.perso.math.cnrs.fr/RRepository/pub/web/CASdatasets-manual.pdf">CASdatasets manual ↗</a><a href="https://huggingface.co/datasets/mabilton/fremtpl2">freMTPL2 data mirror ↗</a></p>
+
+      </article>
+      <article class="case-study" id="project-service">
+        <header><p class="label">Public data analysis</p><h2>IT Service Desk Analytics</h2><p class="muted">JavaScript · UCI incident event log</p></header>
+        <p class="statement">How many tickets were opened and resolved, and what do recorded resolution times and SLA flags reveal?</p>
+        <div class="actions"><a class="button primary" href="../index.html?report=service#analytics-lab">Open interactive dashboard <span aria-hidden="true">↗</span></a></div>
+        <dl>
+          <div><dt>Dataset and source</dt><dd>UCI Incident Management Process Enriched Event Log, an anonymized public ServiceNow dataset.</dd></div>
+          <div><dt>Data cleaning</dt><dd>Collapse updates to one incident, take the earliest opening and latest resolution, and use the latest priority and SLA flag.</dd></div>
+          <div><dt>Approach and visualisations</dt><dd>View incident volume by month, priority distribution, the mean elapsed resolution time and the recorded SLA flag rate.</dd></div>
+          <div><dt>Key findings</dt><dd>Of 24,918 incidents, 23,362 have a resolution timestamp. The latest SLA flag is true for 15,803 incidents (63.4%).</dd></div>
+          <div><dt>Limitations</dt><dd>The log does not disclose the SLA clock or targets. Incident age and missing timestamps can affect comparisons.</dd></div>
+          <div><dt>Business recommendations</dt><dd>Review SLA exceptions by priority and inspect case history before changing staffing or targets.</dd></div>
+        </dl>
+        <p class="sources"><a href="https://archive.ics.uci.edu/dataset/498/incident+management+process+enriched+event+log">UCI incident event log ↗</a></p>
+
+      </article>
+    </div>
+  </div>
+</main>
+<footer class="wrap site-footer"><span>Lokesh Gajendran · Dublin, Ireland</span><a href="../index.html#home">Back to homepage ↑</a></footer>
+</body>
+</html>

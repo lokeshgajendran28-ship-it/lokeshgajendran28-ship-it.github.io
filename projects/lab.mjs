@@ -171,32 +171,22 @@ async function show(key) {
 filterForm.addEventListener("submit", event => event.preventDefault());
 filterForm.addEventListener("change", () => { if (loaded) update(); });
 choices.forEach(button => button.addEventListener("click", () => show(button.dataset.dashboard)));
-let returnFocus;
-function openFullscreen(trigger) {
-  returnFocus = trigger;
+function openFullscreen() {
   dialog.append(report);
   expand.textContent = "Close full-screen view ×";
   dialog.showModal();
   expand.focus();
 }
 
-document.querySelectorAll("[data-open-report]").forEach(link => link.addEventListener("click", event => {
-  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  show(link.dataset.openReport);
-  if (link.hasAttribute("data-fullscreen")) {
-    event.preventDefault();
-    openFullscreen(link);
-  }
-}));
-
 expand.addEventListener("click", () => {
   if (dialog.open) dialog.close();
-  else openFullscreen(expand);
+  else openFullscreen();
 });
 dialog.addEventListener("close", () => {
   home.append(report);
   expand.textContent = "Full-screen view ↗";
-  returnFocus?.focus();
+  expand.focus();
 });
 
-show("ev");
+const requestedReport = new URLSearchParams(location.search).get("report");
+show(Object.hasOwn(dashboards, requestedReport) ? requestedReport : "ev");
