@@ -19,6 +19,7 @@ credentials*
 secrets*
 *.pdf
 !assets/resume.pdf
+!assets/resume-allianz.pdf
 *.docx
 !assets/resume.docx
 *.xlsx

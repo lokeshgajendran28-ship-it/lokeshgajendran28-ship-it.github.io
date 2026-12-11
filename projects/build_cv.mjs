@@ -7,7 +7,11 @@ import { crc32 } from "node:zlib";
 
 const assets = fileURLToPath(new URL("../assets/", import.meta.url));
 const name = "Lokesh Gajendran";
-const role = "Data Analyst | Business Intelligence | Reporting | Dublin, Ireland";
+const tailored = process.argv.includes("--allianz");
+const role = tailored
+  ? "Target role: Data Insights Specialist | Data Analytics & Business Intelligence | Dublin, Ireland"
+  : "Data Analyst | Business Intelligence | Reporting | Dublin, Ireland";
+const title = tailored ? "Data Insights Specialist CV" : "Data Analytics CV";
 const links = [
   ["lokesh.gajendran28@gmail.com", "mailto:lokesh.gajendran28@gmail.com"],
   ["Portfolio", "https://lokeshgajendran28-ship-it.github.io/"],
@@ -16,7 +20,9 @@ const links = [
 ];
 const sections = [
   ["Professional Profile", [
-    "Dublin-based data analyst with an MSc in Data Analytics and experience in SQL Server, enterprise IT operations and business intelligence. Uses SQL, Python, Excel and BI tools to prepare data, analyse trends and communicate findings. Academic work includes classification, explainable machine learning and score prediction."
+    tailored
+      ? "Dublin-based data analyst with an MSc in Data Analytics and experience in SQL Server and enterprise IT operations. Brings a focus on KPI reporting, data quality and stakeholder communication, with SQL, Excel, Power BI and Tableau skills. Independent analytics projects include motor claims severity, sales trends and service desk performance."
+      : "Dublin-based data analyst with an MSc in Data Analytics and experience in SQL Server, enterprise IT operations and business intelligence. Uses SQL, Python, Excel and BI tools to prepare data, analyse trends and communicate findings. Academic work includes classification, explainable machine learning and score prediction."
   ]],
   ["Professional Experience", [
     ["DLK Software Solution | Data Analyst Intern", "June 2024 - June 2025"],
@@ -30,10 +36,13 @@ const sections = [
     ["BSc Computer Science | D.R.B.C.C.C. Hindu College, India", "2018 - 2021"]
   ]],
   ["Selected Projects", [
+    ...(tailored ? ["Motor Insurance Claims Analysis (independent) - Analysed claim severity and amount bands across vehicle groups and regions using public French motor liability data."] : []),
     "Electric Vehicle Adoption Analysis (independent) - Analysed Washington State registrations by year, powertrain and county. Separately built a Tableau dashboard with interactive EV adoption KPIs.",
     "Explainable ML for Anemia Classification (MSc dissertation) - Compared classifiers on NHANES records and used SHAP to examine feature contributions.",
     "BBL First-Innings Score Prediction - Engineered match and venue features from historical Big Bash League data and cross-validated score prediction models.",
-    "Retail, Insurance and IT Service Desk Analytics (independent) - Built interactive reports on sales, claims severity and incident trends using public data."
+    tailored
+      ? "Retail and IT Service Desk Analytics (independent) - Built interactive reports on sales and incident trends using public data."
+      : "Retail, Insurance and IT Service Desk Analytics (independent) - Built interactive reports on sales, claims severity and incident trends using public data."
   ]],
   ["Technical Skills", [
     "SQL, SQL Server, Python, Pandas, NumPy, Scikit-learn, Microsoft Excel, Power BI, Tableau, data cleaning, exploratory data analysis, data visualisation and machine learning.",
@@ -110,7 +119,7 @@ function packageDocument(entries) {
   return Buffer.concat([...local, ...directory, end]);
 }
 
-const html = `<!doctype html><html lang="en"><meta charset="utf-8"><title>${name} | Data Analytics CV</title>
+const html = `<!doctype html><html lang="en"><meta charset="utf-8"><title>${name} | ${title}</title>
 <style>@page{size:A4;margin:13mm 16mm}body{font:10.4pt/1.26 Arial,sans-serif;color:#111}
 h1{font-size:25pt;margin:0 0 4pt}h2{font-size:12pt;margin:10pt 0 3pt;break-after:avoid}
 p{margin:0 0 4pt}a{color:inherit}</style><main><h1>${name}</h1><p>${role}</p>
@@ -123,13 +132,13 @@ try {
   const input = join(temp, "cv.html");
   await writeFile(input, html);
   const browser = process.env.PORTFOLIO_CV_BROWSER || "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
-  const pdf = join(assets, "resume.pdf");
+  const pdf = join(assets, tailored ? "resume-allianz.pdf" : "resume.pdf");
   const result = spawnSync(browser, [
     "--headless=new", "--disable-gpu", "--no-first-run", "--no-pdf-header-footer",
     "--user-data-dir=" + join(temp, "edge"), "--print-to-pdf=" + pdf, pathToFileURL(input).href
   ], { encoding: "utf8", windowsHide: true });
   if (result.error || result.status !== 0) throw result.error || new Error(result.stderr);
-  await writeFile(join(assets, "resume.docx"), packageDocument(files));
+  if (!tailored) await writeFile(join(assets, "resume.docx"), packageDocument(files));
 } finally {
   await rm(temp, { recursive: true, force: true, maxRetries: 3 });
 }
